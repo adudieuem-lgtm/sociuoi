@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce5">
+<title>Nhà Sóc – Bảng giá Play Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --pink-50:#fff7fa;--pink-100:#fce8ef;--pink-200:#f5cbd9;--pink-300:#eaa8bf;
+ --pink-500:#cf7897;--pink-700:#874b62;--brown-950:#24191e;--brown-900:#2e2026;
+ --brown-800:#3b2931;--brown-700:#523744;--ink:#fff0f4;--muted:#d9b9c4;--line:#805568;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#50333e 0,#35252b 45%,#261c21 100%);color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+.wrap{width:min(100% - 30px,920px);margin:auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff4f7 0%,#f8e0e9 52%,#f2c9d8 100%);color:#754354;border-bottom:3px solid #e5a8bc;padding:25px 0 27px}
+.hero:before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle at 8% 15%,#fff 0 3px,transparent 4px),radial-gradient(circle at 91% 25%,#fff 0 4px,transparent 5px),radial-gradient(circle at 75% 80%,#fff 0 3px,transparent 4px);background-size:42px 42px}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #fff9;border-radius:50%;right:-130px;top:-150px;box-shadow:0 0 0 18px #fff3,0 0 0 38px #fff2}
+.hero-inner{position:relative;z-index:1}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:18px}
+.avatar{width:112px;height:112px;flex:none;border-radius:28px;background:linear-gradient(145deg,#fff,#f7d9e4);border:4px solid white;box-shadow:0 5px 0 #e4a5ba;display:grid;place-items:center;font-size:73px}
+.brandname{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:clamp(48px,10vw,76px);font-weight:800;line-height:.95;letter-spacing:-1.5px;color:#c96f90;text-shadow:2px 3px 0 #fff}
+.brandtag{margin-top:9px;font-size:12px;letter-spacing:2px;font-weight:800;color:#956174}
+.hero-title{text-align:center;margin:24px 0 8px;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:clamp(25px,5.5vw,39px);font-weight:800;line-height:1.15;color:#87475d}
+.hero-sub{margin:0 auto;max-width:720px;text-align:center;padding:12px 16px;border-radius:30px;background:#f1b6ca;border:1px solid #fff;color:#754052;font-size:14px;font-weight:700;box-shadow:0 3px 0 #d88ca7}
+main{padding:23px 0 42px}
+.welcome{display:flex;align-items:center;gap:15px;padding:15px 17px;border:1.5px solid var(--line);border-radius:23px;background:linear-gradient(110deg,#281c22,#38252d);box-shadow:0 8px 20px #160e1230}
+.welcome-icon{width:62px;height:62px;display:grid;place-items:center;flex:none;border-radius:19px;background:#593b48;font-size:43px}
+.welcome strong{display:block;font-family:"Baloo 2",sans-serif;font-size:22px;line-height:1.2;color:#f2aec4}
+.welcome p{margin:4px 0 0;color:#e2c3cd;font-size:13px;line-height:1.55}
+.search,.sort{display:flex;align-items:center;gap:12px;padding:0 17px;margin-top:13px;border:1.5px solid var(--line);border-radius:20px;background:#21171c;color:#f0aec4}
+.search-icon{font-size:25px}
+.search input,.sort select{width:100%;min-width:0;padding:15px 0;background:transparent;border:0;outline:0;color:#fae8ee;font-size:16px}
+.search input::placeholder{color:#d6aebc;opacity:1}
+.sort select{appearance:none}.sort option{background:#fff1f5;color:#4a3039}
+.sort-icon{font-size:22px}.sort-arrow{color:#d99bb0;font-size:20px}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.category{min-height:128px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px;border:1.5px solid #805568;border-radius:23px;background:linear-gradient(145deg,#21171d,#38262e);color:#fbeaf0;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff0a;transition:.15s}
+.category:before{content:"";position:absolute;inset:7px;border:1px dashed #96677b;border-radius:17px;pointer-events:none}
+.category .art{font-size:47px;line-height:1.1;filter:drop-shadow(0 3px 2px #0005)}
+.category b{font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1}
+.category.active{background:linear-gradient(145deg,#eaa8bf,#ca7896);border:2px solid #ffeaf1;color:white;box-shadow:0 0 0 3px #eaa8bf35}
+.category.active:before{border-color:#fff9}
+.category:active{transform:scale(.985)}
+.panel{overflow:hidden;border:1.5px solid #805568;border-radius:23px;background:#281c22;box-shadow:0 8px 22px #160d1233}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;border-bottom:1px solid #684554}
+.panel-head h2{margin:0;color:#f2b2c7;font-family:"Baloo 2",sans-serif;font-size:23px}
+.count{padding:5px 10px;border-radius:30px;background:#563744;color:#fce5ec;font-size:12px;white-space:nowrap}
+.item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #553945}
+.item:last-child{border-bottom:0}
+.item-icon{width:47px;height:47px;flex:none;display:grid;place-items:center;border-radius:15px;background:#533744;font-size:26px}
+.item-info{flex:1;min-width:0}.item-info b{display:block;color:#fff0f4;font-size:14px}.item-info small{color:#cfaab7;font-size:12px}
+.price{color:#f5b2c8;font-size:14px;font-weight:800;white-space:nowrap}
+.empty{text-align:center;padding:24px;color:#d9b8c4}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.contact a{flex:1;min-width:135px;text-align:center;text-decoration:none;padding:13px;border-radius:16px;background:#edb2c6;color:#603748;font-weight:800}
+.contact a.secondary{background:#35242b;border:1px solid #805568;color:#f8dfe7}
+.admin-toggle{display:block;margin:17px auto 0;padding:10px 16px;border:1px solid #805568;border-radius:30px;background:#2d2026;color:#f2c5d3;font-size:13px}
+.admin{display:none;margin-top:13px;padding:15px;border:1px solid #805568;border-radius:19px;background:#281c22}.admin.show{display:block}
+.admin h3{margin:0;color:#f2b2c7;font-family:"Baloo 2",sans-serif;font-size:22px}
+.hint{font-size:12px;line-height:1.6;color:#d4b2be}
+.form-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.form-grid label{font-size:12px;color:#edc7d3;font-weight:700}
+.form-grid input,.form-grid select{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #805568;border-radius:11px;background:#392731;color:#fff0f4}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 13px;background:#edb2c6;color:#603748;font-weight:800}.btn.alt{background:#392731;color:#f8e1e9;border:1px solid #805568}
+.manage-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #553945;font-size:13px}.manage-row span{flex:1}.manage-row button{border:1px solid #805568;border-radius:8px;padding:6px 9px;background:#422d37;color:#fbe8ee}
+footer{text-align:center;padding:18px 10px;background:#21171c;color:#cba5b2;font-size:12px}
+@media(min-width:650px){.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.avatar{width:88px;height:88px;font-size:59px;border-radius:23px}.brandname{font-size:46px}.brandtag{font-size:10px;letter-spacing:1.4px}.category{min-height:116px}.category .art{font-size:42px}.category b{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap hero-inner">
+ <div class="brandrow"><div class="avatar" aria-label="Biểu tượng sóc">🐿️</div><div><div class="brandname">Nhà Sóc</div><div class="brandtag">PLAY TOGETHER SERVICE</div></div></div>
+ <h1 class="hero-title">Góc nhỏ đáng yêu của Sóc</h1>
+ <p class="hero-sub">🌸 Chọn dịch vụ bạn cần và xem bảng giá mới nhất nhé! 🌸</p>
+</div></header>
+<main class="wrap">
+ <section class="welcome"><div class="welcome-icon">🐿️</div><div><strong>Sóc xin chào bạn!</strong><p>Cảm ơn bạn đã ghé thăm Nhà Sóc. Chúc bạn một ngày thật vui 🌷</p></div></section>
+ <label class="search"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Tìm tên dịch vụ..." aria-label="Tìm tên dịch vụ"></label>
+ <label class="sort"><span class="sort-icon">☷</span><select id="sort" aria-label="Sắp xếp"><option value="default">Sắp xếp mặc định</option><option value="name">Tên A–Z</option></select><span class="sort-arrow">⌄</span></label>
+ <div class="categories" id="categories"></div>
+ <section class="panel"><div class="panel-head"><h2>Bảng giá dịch vụ</h2><span class="count" id="count">4 dịch vụ</span></div><div id="items"></div><div class="empty" id="empty" hidden>Chưa tìm thấy dịch vụ phù hợp.</div></section>
+ <div class="contact"><a href="#" id="zalo">Nhắn Sóc qua Zalo</a><a href="#" id="group" class="secondary">Nhóm Nhà Sóc</a></div>
+ <button class="admin-toggle" id="toggle">Mở khu vực quản lý giá</button>
+ <section class="admin" id="admin"><h3>Quản lý bảng giá</h3><p class="hint">Dữ liệu hiện được lưu trên trình duyệt của thiết bị đang sử dụng. Muốn khách xem giá cập nhật trên mọi thiết bị, cần kết nối cơ sở dữ liệu trực tuyến và bảo vệ trang quản trị.</p>
+ <div class="form-grid">
+  <label>Tên dịch vụ<input id="name" placeholder="Ví dụ: Buff tim 100 lượt"></label>
+  <label>Danh mục<select id="category"><option>Dắt thẻ</option><option>Buff tim</option><option>Buff sao</option><option>Buff thời tiết</option></select></label>
+  <label>Giá bán<input id="price" placeholder="Ví dụ: 5🐿️ hoặc 10.000đ"></label>
+  <label>Biểu tượng<select id="emoji"><option>🎟️</option><option>💗</option><option>⭐</option><option>🌈</option><option>🌸</option><option>🍓</option></select></label>
+ </div>
+ <div class="actions"><button class="btn" id="save">Thêm dịch vụ</button><button class="btn alt" id="cancel" hidden>Hủy sửa</button><button class="btn alt" id="export">Tải bản sao dữ liệu</button></div><div id="manage" style="margin-top:12px"></div>
+ </section>
+</main>
+<footer>Nhà Sóc · Cảm ơn bạn đã ghé thăm!</footer>
+<script>
+const defaults=[
+{id:1,name:"Dắt thẻ",category:"Dắt thẻ",price:"Liên hệ",emoji:"🎟️"},
+{id:2,name:"Buff tim",category:"Buff tim",price:"Liên hệ",emoji:"💗"},
+{id:3,name:"Buff sao",category:"Buff sao",price:"Liên hệ",emoji:"⭐"},
+{id:4,name:"Buff thời tiết",category:"Buff thời tiết",price:"Liên hệ",emoji:"🌈"}];
+let services;try{services=JSON.parse(localStorage.getItem("nhaSocServices"))||defaults}catch(e){services=defaults}
+let active="Tất cả",editing=null;const $=id=>document.getElementById(id);
+const pics={"Dắt thẻ":"🐿️💤","Buff tim":"💗","Buff sao":"🐿️⭐","Buff thời tiết":"🌤️"};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCats(){const cats=["Tất cả",...new Set(["Dắt thẻ","Buff tim","Buff sao","Buff thời tiết",...services.map(x=>x.category)])];$("categories").innerHTML=cats.map(c=>`<button class="category ${active===c?"active":""}" data-cat="${esc(c)}"><span class="art">${c==="Tất cả"?"🌸":pics[c]||"🐿️"}</span><b>${esc(c)}</b></button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()})}
+function renderManage(){$("manage").innerHTML=services.map(x=>`<div class="manage-row"><span>${esc(x.emoji)} ${esc(x.name)} · ${esc(x.price)}</span><button data-edit="${x.id}">Sửa</button><button data-del="${x.id}">Xóa</button></div>`).join("");document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(+b.dataset.edit));document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Bạn muốn xóa dịch vụ này?")){services=services.filter(x=>x.id!==+b.dataset.del);persist()}})}
+function render(){renderCats();const q=$("search").value.trim().toLocaleLowerCase("vi");let list=services.filter(x=>(active==="Tất cả"||x.category===active)&&(`${x.name} ${x.category}`).toLocaleLowerCase("vi").includes(q));if($("sort").value==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"vi"));$("count").textContent=list.length+" dịch vụ";$("empty").hidden=!!list.length;$("items").innerHTML=list.map(x=>`<div class="item"><div class="item-icon">${esc(x.emoji)}</div><div class="item-info"><b>${esc(x.name)}</b><small>${esc(x.category)}</small></div><div class="price">${esc(x.price)}</div></div>`).join("");renderManage()}
+function persist(){localStorage.setItem("nhaSocServices",JSON.stringify(services));render()}
+function reset(){editing=null;$("name").value="";$("price").value="";$("save").textContent="Thêm dịch vụ";$("cancel").hidden=true}
+function edit(id){const x=services.find(y=>y.id===id);if(!x)return;editing=id;$("name").value=x.name;$("category").value=x.category;$("price").value=x.price;$("emoji").value=x.emoji;$("save").textContent="Lưu thay đổi";$("cancel").hidden=false}
+$("save").onclick=()=>{const name=$("name").value.trim(),price=$("price").value.trim();if(!name||!price){alert("Vui lòng nhập tên dịch vụ và giá bán.");return}const x={id:editing||Date.now(),name,category:$("category").value,price,emoji:$("emoji").value};services=editing?services.map(y=>y.id===editing?x:y):[...services,x];reset();persist()};
+$("cancel").onclick=reset;$("toggle").onclick=()=>$("admin").classList.toggle("show");$("search").oninput=render;$("sort").onchange=render;
+$("export").onclick=()=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(services,null,2)],{type:"application/json"}));a.href=u;a.download="nha-soc-bang-gia.json";a.click();URL.revokeObjectURL(u)};
+$("zalo").onclick=e=>{e.preventDefault();alert("Thêm đường dẫn Zalo của Nhà Sóc vào mã nguồn để bật nút này.")};$("group").onclick=e=>{e.preventDefault();alert("Thêm đường dẫn nhóm Zalo vào mã nguồn để bật nút này.")};
+render();
+</script>
+</body>
+</html>
